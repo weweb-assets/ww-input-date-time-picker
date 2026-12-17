@@ -183,7 +183,7 @@ export default {
         validation,
         customValidation,
         required,
-        initialValue: computed(() => props.content.value),
+        initialValue: initValue,
       },
       {
         elementState: props.wwElementState,
@@ -220,10 +220,10 @@ export default {
         !["datetime", "date"].includes(this.content.dateMode)
       )
         this.$emit("update:content:effect", { dateMode: "datetime" });
-      this.setValue(this.initialValue);
+      this.setValue(this.initValue);
     },
     "content.dateMode"() {
-      this.setValue(this.initialValue);
+      this.setValue(this.initValue);
     },
     async dpKey() {
       if (this.content.enableCalendarOnly) return;
